@@ -1,0 +1,480 @@
+:root {
+  /* Regla 60% Blanco - 30% Rojo - 10% Negro */
+  --blanco: #ffffff;
+  --blanco-suave: #f9f9f9;
+  --rojo: #d32f2f;
+  --rojo-oscuro: #b71c1c;
+  --rojo-claro: #ffebee;
+  --negro: #121212;
+  --gris-borde: #e0e0e0;
+  --texto-gris: #4a4a4a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--blanco); /* Base 60% Blanco */
+  color: var(--negro);
+  line-height: 1.6;
+}
+
+.container {
+  width: 92%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.mb-2 {
+  margin-bottom: 2rem;
+}
+
+/* Navbar (10% Negro) */
+.navbar {
+  background-color: var(--negro);
+  color: var(--blanco);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 4px solid var(--rojo);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--blanco);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--rojo);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--rojo);
+}
+
+/* Hero (30% Rojo) */
+.hero {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  text-align: center;
+  padding: 4.5rem 1rem;
+}
+
+.hero-tag {
+  background-color: var(--negro);
+  color: var(--blanco);
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 650px;
+  margin: 0 auto 2rem;
+}
+
+.hero-botones {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-blanco {
+  background-color: var(--blanco);
+  color: var(--rojo);
+}
+
+.btn-rojo {
+  background-color: var(--rojo);
+  color: var(--blanco);
+}
+
+.btn-negro {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+  margin-top: 0.8rem;
+}
+
+/* Secciones */
+.seccion-blanca {
+  background-color: var(--blanco);
+  padding: 4rem 0;
+}
+
+.seccion-gris-claro {
+  background-color: var(--blanco-suave);
+  padding: 4rem 0;
+  border-top: 1px solid var(--gris-borde);
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+.seccion-publicidad {
+  background-color: var(--blanco);
+  padding: 3.5rem 0;
+  border-bottom: 3px solid var(--rojo);
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.titulo-seccion h2 {
+  font-size: 2rem;
+  color: var(--negro);
+  margin: 0.4rem 0;
+}
+
+.titulo-seccion p {
+  color: var(--texto-gris);
+}
+
+.badge-rojo {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Grids Responsive */
+.grid-dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.8rem;
+}
+
+.grid-tres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tarjetas (Blanco con bordes limpios y acentos rojos) */
+.card {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-top: 4px solid var(--rojo);
+  border-radius: 8px;
+  padding: 1.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+  margin-bottom: 0.8rem;
+  color: var(--negro);
+}
+
+/* Publicidad */
+.card-publicidad {
+  background-color: var(--blanco);
+  border: 2px solid var(--rojo);
+  border-radius: 8px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.tag-promo {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+/* Switch Horario Nocturno */
+.switch-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  transition: .3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--blanco);
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--rojo);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.alerta-roja {
+  background-color: var(--rojo-claro);
+  border-left: 4px solid var(--rojo);
+  padding: 0.9rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--negro);
+}
+
+/* Sesiones Trabajadores */
+.item-sesion {
+  border: 1px solid var(--gris-borde);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+  background-color: var(--blanco-suave);
+}
+
+.recordatorio-badge {
+  display: inline-block;
+  background-color: var(--negro);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+
+.btn-reprogramar {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+/* Menú Hamburguesa Estudiantes */
+.hamburguesa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-hamburguesa {
+  background-color: var(--negro);
+  color: var(--blanco);
+  border: 2px solid var(--rojo);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.menu-sesiones {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--rojo);
+  padding-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.sesion-esp-item {
+  background-color: var(--blanco-suave);
+  border-left: 4px solid var(--rojo);
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+/* Inputs y Formularios Sencillos */
+.input-sencillo {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.4rem 0 1rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: var(--blanco);
+}
+
+.info-box {
+  background-color: var(--blanco-suave);
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--gris-borde);
+  margin-top: 0.5rem;
+}
+
+/* Comprobante */
+.comprobante-ticket {
+  border: 2px dashed var(--rojo);
+  background-color: var(--blanco-suave);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.comprobante-header {
+  background-color: var(--negro);
+  color: var(--blanco);
+  padding: 0.6rem;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.texto-exito {
+  color: var(--rojo);
+  font-weight: bold;
+  margin-top: 0.8rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(18, 18, 18, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.modal-contenido {
+  background-color: var(--blanco);
+  padding: 2rem;
+  border-radius: 8px;
+  border-top: 5px solid var(--rojo);
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Footer (10% Negro) */
+.footer {
+  background-color: var(--negro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-top: 4px solid var(--rojo);
+}
+
+.footer .copy {
+  color: #9e9e9e;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive Móvil */
+@media (max-width: 768px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+}

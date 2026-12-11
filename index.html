@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cultura Viva | Organización Cultural</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación minimalista (10% Negro + acentos Rojos) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" id="logo-inicio" class="logo">CULTURA<span>VIVA</span></a>
+      <nav>
+        <ul class="nav-links">
+          <!-- Menú Hamburguesa 1: Sesiones -->
+          <li class="nav-item-dropdown">
+            <button id="btn-nav-sesiones" class="btn-nav-hamburguesa" aria-expanded="false">
+              ☰ Sesiones
+            </button>
+            <ul id="dropdown-nav-sesiones" class="dropdown-menu oculto">
+              <li><a href="#vista-reprogramacion" id="nav-opt-reprogramar">Reprogramar</a></li>
+              <li><a href="#bloque-sesiones-esp" id="nav-opt-especializadas">Sesiones Especializadas</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#sedes-movilidad" class="link-vista-principal">Sedes</a></li>
+
+          <!-- Menú Hamburguesa 2: Ubicaciones (Movilidad y GPS) -->
+          <li class="nav-item-dropdown">
+            <button id="btn-nav-ubicaciones" class="btn-nav-hamburguesa btn-nav-outline" aria-expanded="false">
+              ☰ Ubicaciones
+            </button>
+            <ul id="dropdown-nav-ubicaciones" class="dropdown-menu oculto">
+              <li><a href="#vista-ubicaciones" id="nav-opt-movilidad">Movilidad</a></li>
+              <li><a href="#vista-gps" id="nav-opt-gps">GPS</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#vista-perfil" id="nav-opt-perfil" class="link-perfil">Perfil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 1: PÁGINA PRINCIPAL MINIMALISTA                     -->
+  <!-- ========================================================= -->
+  <main id="vista-principal">
+    <!-- Hero (30% Rojo) -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-tag">ORGANIZACIÓN CULTURAL</span>
+        <h1 id="org-titulo">Cultura Viva</h1>
+        <p id="org-lema">Arte, educación y comunidad abierta para todos.</p>
+        <div class="hero-botones">
+          <a href="#comunidad" class="btn btn-blanco">Inscribirme</a>
+          <a href="#novedades" class="btn btn-negro">Novedades</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartelera y Novedades -->
+    <section id="novedades" class="seccion-borde">
+      <div class="container">
+        <div class="titulo-seccion">
+          <h2>Cartelera y Novedades</h2>
+          <p>Actividades recientes y convocatorias abiertas</p>
+        </div>
+        <div id="contenedor-publicidad" class="grid-tres"></div>
+      </div>
+    </section>
+
+    <!-- SEGMENTO 1: TRABAJADORES -->
+    <section id="trabajadores" class="seccion-blanca">
+      <div class="container">
+        <div class="titulo-seccion">
+          <span class="badge-rojo">TRABAJADORES</span>
+          <h2>Horarios Flexibles</h2>
+          <p>Turnos nocturnos, recordatorios activos y reprogramación rápida</p>
+        </div>
+
+        <div class="grid-dos">
+          <div class="card">
+            <h3>Horarios Nocturnos</h3>
+            <p class="texto-suave">Habilita los talleres de 7:00 PM a 11:00 PM.</p>
+            <div class="switch-box">
+              <label class="switch">
+                <input type="checkbox" id="toggle-nocturno">
+                <span class="slider"></span>
+              </label>
+              <span id="estado-nocturno" class="estado-texto">Desactivado</span>
+            </div>
+            <div id="info-nocturna" class="alerta-roja oculto">
+              Horarios nocturnos habilitados (19:00 a 23:00 hrs).
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Sesiones Inscritas</h3>
+            <div id="lista-sesiones-trabajador"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENTO 2: ESTUDIANTES -->
+    <section id="estudiantes" class="seccion-suave">
+      <div class="container">
+        <div class="titulo-seccion">
+          <span class="badge-rojo">ESTUDIANTES</span>
+          <h2>Formación y Sedes</h2>
+          <p>Sesiones especializadas, red de sedes y movilidad institucional</p>
+        </div>
+
+        <div id="bloque-sesiones-esp" class="card mb-2">
+          <div class="hamburguesa-header">
+            <h3>Sesiones Especializadas</h3>
+            <button id="btn-hamburguesa-sesiones" class="btn-hamburguesa">
+              ☰ Desplegar Sesiones
+            </button>
+          </div>
+          <div id="menu-sesiones-desplegable" class="menu-sesiones oculto"></div>
+        </div>
+
+        <div id="sedes-movilidad" class="grid-dos">
+          <div class="card">
+            <h3>Nuestras Sedes</h3>
+            <p class="texto-suave">Espacios culturales en San Miguel, La Molina y Los Olivos.</p>
+            <ul class="lista-minimalista">
+              <li><strong>San Miguel:</strong> Av. La Marina 2150</li>
+              <li><strong>La Molina:</strong> Av. Javier Prado Este 5400</li>
+              <li><strong>Los Olivos:</strong> Av. Carlos Izaguirre 890</li>
+            </ul>
+            <button id="btn-ir-gps" class="btn btn-negro btn-full mt-1">Ver Mapa GPS</button>
+          </div>
+
+          <div class="card">
+            <h3>Movilidad Exclusiva</h3>
+            <p class="texto-suave">Traslado gratuito entre nuestras tres sedes para miembros y estudiantes.</p>
+            <button id="btn-ir-ubicaciones" class="btn btn-rojo btn-full">Solicitar Movilidad</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENTO 3: COMUNIDAD / INSCRIPCIÓN ABIERTA -->
+    <section id="comunidad" class="seccion-blanca">
+      <div class="container">
+        <div class="titulo-seccion">
+          <span class="badge-rojo">COMUNIDAD</span>
+          <h2>Inscripción Libre</h2>
+          <p>Registro sencillo con comprobante digital al instante</p>
+        </div>
+
+        <div class="grid-dos">
+          <form id="form-inscripcion-libre" class="card">
+            <h3>Formulario Rápido</h3>
+            <label for="nombre-libre">Nombre o Apodo</label>
+            <input type="text" id="nombre-libre" class="input-sencillo" placeholder="Ej. Carlos Mendoza" required>
+
+            <label for="taller-libre">Actividad</label>
+            <select id="taller-libre" class="input-sencillo" required>
+              <option value="Feria Cultural Callejera">Feria Cultural Callejera</option>
+              <option value="Taller de Muralismo Abierto">Taller de Muralismo Abierto</option>
+              <option value="Noche de Teatro y Música">Noche de Teatro y Música</option>
+            </select>
+
+            <label for="contacto-libre">Teléfono o Correo</label>
+            <input type="text" id="contacto-libre" class="input-sencillo" placeholder="Ej. 987654321" required>
+
+            <button type="submit" class="btn btn-rojo btn-full">Generar Comprobante</button>
+          </form>
+
+          <div class="card">
+            <h3>Comprobante Oficial</h3>
+            <div id="area-comprobante">
+              <p class="texto-suave">Completa el formulario para emitir tu pase de ingreso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 2: PANTALLA DE REPROGRAMACIÓN DE SESIONES           -->
+  <!-- ========================================================= -->
+  <section id="vista-reprogramacion" class="seccion-blanca oculto">
+    <div class="container">
+      <div class="barra-volver">
+        <button class="btn btn-negro btn-volver-inicio">← Volver</button>
+      </div>
+
+      <div class="titulo-seccion">
+        <span class="badge-rojo">SESIONES</span>
+        <h2>Reprogramar Clase</h2>
+        <p>Selecciona la disciplina, elige la nueva fecha y confirma</p>
+      </div>
+
+      <div class="grid-dos">
+        <form id="form-nueva-reprogramacion" class="card">
+          <h3>1. Disciplina</h3>
+          <select id="select-disciplina" class="input-sencillo" required>
+            <option value="artes">Artes</option>
+            <option value="fotografia">Fotografía</option>
+            <option value="teatro">Teatro</option>
+            <option value="baile">Baile</option>
+            <option value="canto">Canto</option>
+          </select>
+
+          <div class="recuadro-minimal">
+            <h4>2. Fecha (Día / Mes / Año)</h4>
+            <div class="grid-fecha-tres">
+              <div>
+                <label for="reprog-dia">Día</label>
+                <select id="reprog-dia" class="input-sencillo" required></select>
+              </div>
+              <div>
+                <label for="reprog-mes">Mes</label>
+                <select id="reprog-mes" class="input-sencillo" required>
+                  <option value="Enero">Enero</option>
+                  <option value="Febrero">Febrero</option>
+                  <option value="Marzo">Marzo</option>
+                  <option value="Abril">Abril</option>
+                  <option value="Mayo">Mayo</option>
+                  <option value="Junio">Junio</option>
+                  <option value="Julio">Julio</option>
+                  <option value="Agosto">Agosto</option>
+                  <option value="Septiembre">Septiembre</option>
+                  <option value="Octubre">Octubre</option>
+                  <option value="Noviembre">Noviembre</option>
+                  <option value="Diciembre" selected>Diciembre</option>
+                </select>
+              </div>
+              <div>
+                <label for="reprog-anio">Año</label>
+                <select id="reprog-anio" class="input-sencillo" required>
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="reprog-horario">Horario</label>
+            <select id="reprog-horario" class="input-sencillo" required>
+              <option value="16:00">16:00 hrs</option>
+              <option value="19:30">19:30 hrs (Nocturno)</option>
+              <option value="21:00">21:00 hrs (Nocturno)</option>
+            </select>
+          </div>
+
+          <div class="recuadro-aceptacion">
+            <label class="checkbox-label" for="check-aceptar-reprogramacion">
+              <input type="checkbox" id="check-aceptar-reprogramacion" required>
+              <span>Acepto que estoy reprogramando mi clase para la fecha seleccionada.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-rojo btn-full">Confirmar Reprogramación</button>
+        </form>
+
+        <div class="card">
+          <h3>Vista Previa</h3>
+          <div class="preview-card">
+            <img id="img-disciplina" src="" alt="Sesión cultural" class="img-sesion">
+            <div class="preview-info">
+              <span id="badge-disciplina" class="badge-rojo">Artes</span>
+              <h4 id="titulo-disciplina">Sesión de Artes</h4>
+              <p id="desc-disciplina" class="texto-suave"></p>
+            </div>
+          </div>
+
+          <div id="galeria-mini-sesiones" class="galeria-mini"></div>
+          <div id="resultado-reprogramacion" class="alerta-roja mt-1 oculto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 3A: PANTALLA DE MOVILIDAD ENTRE SEDES               -->
+  <!-- ========================================================= -->
+  <section id="vista-ubicaciones" class="seccion-blanca oculto">
+    <div class="container">
+      <div class="barra-volver">
+        <button class="btn btn-negro btn-volver-inicio">← Volver</button>
+      </div>
+
+      <div class="titulo-seccion">
+        <span class="badge-rojo">UBICACIONES — MOVILIDAD</span>
+        <h2>Movilidad entre Sedes</h2>
+        <p>Indica en qué sede te encuentras y a cuál deseas dirigirte</p>
+      </div>
+
+      <div class="grid-dos">
+        <form id="form-ubicacion-movilidad" class="card">
+          <h3>Planificar Traslado</h3>
+
+          <label for="sede-origen">¿En qué sede te encuentras?</label>
+          <select id="sede-origen" class="input-sencillo" required>
+            <option value="san-miguel">San Miguel</option>
+            <option value="la-molina">La Molina</option>
+            <option value="los-olivos">Los Olivos</option>
+          </select>
+
+          <label for="sede-destino">¿A qué sede deseas dirigirte?</label>
+          <select id="sede-destino" class="input-sencillo" required>
+            <option value="la-molina" selected>La Molina</option>
+            <option value="san-miguel">San Miguel</option>
+            <option value="los-olivos">Los Olivos</option>
+          </select>
+
+          <div class="recuadro-aceptacion">
+            <label class="checkbox-label" for="check-aceptar-movilidad">
+              <input type="checkbox" id="check-aceptar-movilidad" required>
+              <span>Acepto la prestación del servicio de movilidad exclusivo de la organización y me comprometo a estar 10 minutos antes en el punto de abordaje.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-rojo btn-full">Solicitar Servicio de Movilidad</button>
+        </form>
+
+        <div class="card">
+          <h3>Detalle de Ruta</h3>
+          <div id="info-ruta-sedes" class="info-box"></div>
+          <div id="resultado-movilidad" class="mt-1 oculto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 3B: PANTALLA DE GPS DE SEDES                        -->
+  <!-- ========================================================= -->
+  <section id="vista-gps" class="seccion-blanca oculto">
+    <div class="container">
+      <div class="barra-volver">
+        <button class="btn btn-negro btn-volver-inicio">← Volver</button>
+      </div>
+
+      <div class="titulo-seccion">
+        <span class="badge-rojo">UBICACIONES — GPS</span>
+        <h2>Ubicación GPS de Sedes</h2>
+        <p>Coordenadas exactas y acceso directo a Google Maps</p>
+      </div>
+
+      <div id="grid-tarjetas-gps" class="grid-tres">
+        <!-- Cargado dinámicamente con San Miguel, La Molina y Los Olivos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 4: PANTALLA DE PERFIL Y REGISTRO                    -->
+  <!-- ========================================================= -->
+  <section id="vista-perfil" class="seccion-blanca oculto">
+    <div class="container">
+      <div class="barra-volver">
+        <button class="btn btn-negro btn-volver-inicio">← Volver</button>
+      </div>
+
+      <div class="titulo-seccion">
+        <span class="badge-rojo">PERFIL</span>
+        <h2>Registro de Usuario</h2>
+        <p>Crea tu credencial cultural</p>
+      </div>
+
+      <div class="grid-dos">
+        <form id="form-registro-perfil" class="card">
+          <h3>Datos Personales</h3>
+
+          <label for="perfil-nombre">Nombre Completo</label>
+          <input type="text" id="perfil-nombre" class="input-sencillo" placeholder="Ej. Ana Lucía Torres" required>
+
+          <label for="perfil-correo">Correo Electrónico</label>
+          <input type="email" id="perfil-correo" class="input-sencillo" placeholder="Ej. analucia@correo.com" required>
+
+          <label for="perfil-edad">Edad</label>
+          <input type="number" id="perfil-edad" class="input-sencillo" placeholder="Ej. 24" min="5" max="110" required>
+
+          <label for="perfil-ciudad">Ciudad en la que resides</label>
+          <input type="text" id="perfil-ciudad" class="input-sencillo" placeholder="Ej. Lima" required>
+
+          <button type="submit" class="btn btn-rojo btn-full">Registrar Perfil</button>
+        </form>
+
+        <div class="card">
+          <h3>Credencial Cultural</h3>
+          <div id="tarjeta-perfil-resultado">
+            <p class="texto-suave">Completa el formulario para generar tu perfil.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PIE DE PÁGINA CON CONTACTO E IMÁGENES DE REDES SOCIALES   -->
+  <!-- ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <span class="logo">CULTURA<span>VIVA</span></span>
+        <p class="footer-desc">Arte, educación y cultura abierta en Lima.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p id="footer-telefono">Tel: +51 1 480-9210</p>
+        <p id="footer-correo">Email: contacto@culturaviva.org</p>
+        <p id="footer-direccion">Sede Central: Av. La Marina 2150, San Miguel</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <div class="redes-links">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg class="icono-red" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg class="icono-red" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg class="icono-red" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg class="icono-red" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cultura Viva. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
